@@ -1,2 +1,3 @@
-// Paste your Formspree endpoint here (see README.md)
-window.FORM_ENDPOINT = "https://formspree.io/f/REPLACE_ME";
+// Google Form that stores the answers (see README.md)
+window.FORM_ACTION = "https://docs.google.com/forms/d/e/REPLACE_ME/formResponse";
+window.FORM_ENTRY  = "entry.REPLACE_ME";
