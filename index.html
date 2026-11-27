@@ -31,10 +31,8 @@
   @keyframes twinkle{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
 
   main{width:100%;max-width:440px;position:relative;z-index:1}
-  .lang{display:flex;justify-content:flex-end;margin-bottom:6px}
-  .seg{display:inline-flex;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:999px;padding:3px;backdrop-filter:blur(6px)}
-  .seg button{font:inherit;font-weight:700;font-size:13px;border:0;background:transparent;color:var(--mute);padding:6px 14px;border-radius:999px;cursor:pointer}
-  .seg button[aria-pressed="true"]{background:var(--rose);color:#fff;box-shadow:0 2px 8px rgba(228,138,160,.45)}
+
+
 
   .hero{text-align:center;margin:10px 0 24px}
   .moon{width:84px;height:84px;margin:0 auto 6px;display:block;filter:drop-shadow(0 8px 14px rgba(228,138,160,.35));animation:float 5s ease-in-out infinite}
@@ -107,36 +105,28 @@
 (function(){
   var $ = function(id){ return document.getElementById(id); };
   var T = {
-    en:{ title:'Help us pick a <em>name</em>', sub:'Our little one is on the way. Got a name you love? Share it below.',
-         lbl:'Your name idea', ph:'e.g. Mateo', go:'Send suggestion', saving:'Sending\u2026',
-         ok:'Thank you! Your suggestion was sent \ud83d\udc9b', err:'Couldn\u2019t send that. Please try again.', foot:'Suggest as many names as you like' },
-    es:{ title:'Ay\u00fadanos a elegir un <em>nombre</em>', sub:'Nuestro peque\u00f1o viene en camino. \u00bfTienes un nombre que te encante? Comp\u00e1rtelo aqu\u00ed.',
-         lbl:'Tu idea de nombre', ph:'ej. Mateo/Sofía', go:'Enviar sugerencia', saving:'Enviando\u2026',
-         ok:'\u00a1Gracias! Tu sugerencia fue enviada \ud83d\udc9b', err:'No se pudo enviar. Int\u00e9ntalo de nuevo.', foot:'Sugiere todos los nombres que quieras' }
+    title:'Ay\u00fadanos a elegir un <em>nombre</em>',
+    sub:'Nuestro peque\u00f1o viene en camino. \u00bfTienes un nombre que te encante? Comp\u00e1rtelo aqu\u00ed.',
+    lbl:'Tu idea de nombre', ph:'ej. Mateo/Sof\u00eda', go:'Enviar sugerencia', saving:'Enviando\u2026',
+    ok:'\u00a1Gracias! Tu sugerencia fue enviada \ud83d\udc9b', err:'No se pudo enviar. Int\u00e9ntalo de nuevo.',
+    foot:'Sugiere todos los nombres que quieras'
   };
-  var lang = 'es';
-  function apply(){
-    var t = T[lang];
-    document.documentElement.lang = lang;
-    $('title').innerHTML = t.title; $('sub').textContent = t.sub; $('lbl').textContent = t.lbl;
-    $('name').placeholder = t.ph; $('go').textContent = t.go; $('foot').textContent = t.foot;
-    $('msg').textContent = ''; $('msg').className = 'msg';
-  }
-  apply();
+  $('title').innerHTML = T.title; $('sub').textContent = T.sub; $('lbl').textContent = T.lbl;
+  $('name').placeholder = T.ph; $('go').textContent = T.go; $('foot').textContent = T.foot;
   var msg = $('msg'), go = $('go');
   function say(t, cls){ msg.textContent = t; msg.className = 'msg ' + (cls||''); }
   $('f').addEventListener('submit', async function(e){
     e.preventDefault();
     var name = $('name').value.trim();
     if(!name) return;
-    go.disabled = true; say(T[lang].saving);
+    go.disabled = true; say(T.saving);
     try{
       if(!window.FORM_ACTION || !window.FORM_ENTRY || /REPLACE/.test(window.FORM_ACTION)) throw new Error('not configured');
       var body = new URLSearchParams(); body.append(window.FORM_ENTRY, name);
       await fetch(window.FORM_ACTION, { method:'POST', mode:'no-cors', body: body });
-      say(T[lang].ok, 'ok thanks');
+      say(T.ok, 'ok thanks');
       $('name').value = '';
-    }catch(err){ say(T[lang].err, 'err'); }
+    }catch(err){ say(T.err, 'err'); }
     go.disabled = false;
   });
 })();

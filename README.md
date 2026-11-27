@@ -1,6 +1,6 @@
 # Baby name suggestions
 
-Bilingual (EN/ES) page on GitHub Pages. Each suggestion is saved to a free Google Form / Google Sheet.
+Spanish-language page on GitHub Pages. Each suggestion is saved to a free Google Form / Google Sheet.
 
 ## Setup
 1. Create a Google Form with one short-answer question.
