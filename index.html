@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Suggest a Baby Name / Sugiere un nombre</title>
+<title>Sugiere un nombre para el bebé</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
@@ -79,12 +79,7 @@
   <svg class="deco star" style="top:330px;right:26px;width:12px;animation-delay:2s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#e48aa0"/></svg>
 
   <main>
-    <div class="lang">
-      <div class="seg" role="group" aria-label="Language">
-        <button type="button" id="en" aria-pressed="true">EN</button>
-        <button type="button" id="es" aria-pressed="false">ES</button>
-      </div>
-    </div>
+
 
     <section class="hero">
       <svg class="moon" viewBox="0 0 100 100" aria-hidden="true">
@@ -119,19 +114,14 @@
          lbl:'Tu idea de nombre', ph:'ej. Mateo', go:'Enviar sugerencia', saving:'Enviando\u2026',
          ok:'\u00a1Gracias! Tu sugerencia fue enviada \ud83d\udc9b', err:'No se pudo enviar. Int\u00e9ntalo de nuevo.', foot:'Sugiere todos los nombres que quieras' }
   };
-  var lang = 'en';
-  try{ if(/^es/i.test(navigator.language||'')) lang='es'; var s=localStorage.getItem('lang'); if(s==='en'||s==='es') lang=s; }catch(e){}
+  var lang = 'es';
   function apply(){
     var t = T[lang];
     document.documentElement.lang = lang;
     $('title').innerHTML = t.title; $('sub').textContent = t.sub; $('lbl').textContent = t.lbl;
     $('name').placeholder = t.ph; $('go').textContent = t.go; $('foot').textContent = t.foot;
-    $('en').setAttribute('aria-pressed', lang==='en'); $('es').setAttribute('aria-pressed', lang==='es');
     $('msg').textContent = ''; $('msg').className = 'msg';
   }
-  function setLang(l){ lang=l; try{localStorage.setItem('lang',l);}catch(e){} apply(); }
-  $('en').onclick = function(){ setLang('en'); };
-  $('es').onclick = function(){ setLang('es'); };
   apply();
   var msg = $('msg'), go = $('go');
   function say(t, cls){ msg.textContent = t; msg.className = 'msg ' + (cls||''); }
